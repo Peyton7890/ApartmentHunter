@@ -1,0 +1,26 @@
+# Environment variables
+.env
+
+# Terraform
+*.tfstate
+*.tfstate.*
+terraform/.terraform/
+.terraform.lock.hcl
+
+# Build outputs
+dist/
+build/
+out/
+
+# Lambda packages
+terraform/lambdas/apiLambda/package
+terraform/lambdas/databasePopulationLambda/package
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
