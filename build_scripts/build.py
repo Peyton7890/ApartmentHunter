@@ -37,7 +37,7 @@ def arg_parser():
     args = parser.parse_args()
     
     # If no specific flags, set all flag
-    if not (args.backend or args.lambd or args.website or args.show or args.destroy):
+    if not (args.backend or args.lambd or args.show or args.destroy):
         args.all = True
         log("No specific flag provided. Building all components.")
     else:
@@ -123,6 +123,10 @@ def build_lambda():
     
     shutil.copy(user_prefs_dir / "api.py", package_dir)
     shutil.copy(user_prefs_dir / "db.py", package_dir)
+    shutil.copy(user_prefs_dir / "registry.py", package_dir)
+    shutil.copy(user_prefs_dir / "apartments.py", package_dir)
+    shutil.copy(user_prefs_dir / "contacts.py", package_dir)
+    shutil.copy(user_prefs_dir / "applications.py", package_dir)
 
     run_command(f"pip install -r requirements.txt -t {package_dir}", cwd=user_prefs_dir)
     print("API Lambda package built successfully in package/ directory")
