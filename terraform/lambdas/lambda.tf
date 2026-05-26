@@ -14,9 +14,9 @@ data "archive_file" "lambda_zip" {
 
 # Lambda function for user preferences API
 # Handles CRUD operations for user data with PostgreSQL database
-resource "aws_lambda_function" "daile_api" {
+resource "aws_lambda_function" "apartmentHunter_api" {
   filename         = data.archive_file.lambda_zip.output_path
-  function_name    = "daile-api"
+  function_name    = "apartmentHunter-api"
   role            = aws_iam_role.lambda_role.arn
   handler         = "api.lambda_handler"
   runtime         = "python3.11"
@@ -53,7 +53,7 @@ resource "aws_lambda_function" "daile_api" {
 # Runs once on deployment to create tables and indexes
 resource "aws_lambda_function" "db_migration" {
   filename         = "${path.module}/databasePopulationLambda/populate_database.zip"
-  function_name    = "daile-db-migration"
+  function_name    = "apartmentHunter-db-migration"
   role            = aws_iam_role.migration_lambda_role.arn
   handler         = "populate_database.lambda_handler"
   runtime         = "python3.9"

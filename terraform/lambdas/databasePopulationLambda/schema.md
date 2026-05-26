@@ -3,7 +3,7 @@
 ```mermaid
 erDiagram
     Apartment {
-        SERIAL id
+        SERIAL id PK
         INTEGER bedrooms
         INTEGER bathrooms
         NUMERIC rent
@@ -14,13 +14,22 @@ erDiagram
     }
 
     Contact {
-        SERIAL id
-        INTEGER apartment_id
+        SERIAL id PK
+        INTEGER apartment_id FK
         VARCHAR name
         VARCHAR email
         VARCHAR phone
         VARCHAR role
     }
 
+    Application {
+        SERIAL id PK
+        INTEGER apartment_id FK
+        VARCHAR status
+        TIMESTAMP submitted_at
+        TEXT notes
+    }
+
     Apartment ||--o{ Contact : "has contact"
+    Apartment ||--o{ Application : "has application"
 ```

@@ -2,20 +2,20 @@
 
 # Database connection details
 output "db_endpoint" {
-  value = aws_db_instance.daile_postgres.endpoint
+  value = aws_db_instance.apartmentHunter_postgres.endpoint
 }
 
 output "db_name" {
-  value = aws_db_instance.daile_postgres.db_name
+  value = aws_db_instance.apartmentHunter_postgres.db_name
 }
 
 output "db_username" {
-  value = aws_db_instance.daile_postgres.username
+  value = aws_db_instance.apartmentHunter_postgres.username
 }
 
 # VPC networking details for Lambda
 output "vpc_id" {
-  value = aws_vpc.daile_vpc.id
+  value = aws_vpc.apartmentHunter_vpc.id
 }
 
 output "subnet_ids" {

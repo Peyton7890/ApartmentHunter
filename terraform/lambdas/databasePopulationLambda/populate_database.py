@@ -31,6 +31,7 @@ def lambda_handler(event, context):
         # Create all database tables
         create_apartment_tables(conn)
         create_contact_tables(conn)
+        create_application_tables(conn)
         
         # Insert demo data for testing
         insert_demo_data(conn)
@@ -77,6 +78,18 @@ def create_contact_tables(conn):
         )
     """)
 
+def create_application_tables(conn):
+    """Create Application table"""
+    conn.run("""
+        CREATE TABLE IF NOT EXISTS Application (
+            id SERIAL PRIMARY KEY,
+            apartment_id INTEGER NOT NULL REFERENCES Apartment(id) ON DELETE CASCADE,
+            status VARCHAR(50) NOT NULL,
+            submitted_at TIMESTAMP NOT NULL DEFAULT NOW(),
+            notes TEXT
+        )
+    """)
+
 def insert_demo_data(conn):
     """Insert demo/test data for Apartment and Contact tables"""
     # Insert multiple sample apartments if they do not exist
@@ -105,3 +118,16 @@ def insert_demo_data(conn):
             SELECT {apartment_id}, '{name}', '{email}', '{phone}', '{role}'
             WHERE NOT EXISTS (SELECT 1 FROM Contact WHERE apartment_id = {apartment_id} AND name = '{name}')
         """)
+
+    applications = [
+        (1, 'pending', 'Looks promising'),
+        (2, 'submitted', None),
+        (3, 'rejected', 'Too expensive')
+    ]
+    for apartment_id, status, notes in applications:
+        conn.run(
+            """INSERT INTO Application (apartment_id, status, notes)
+               SELECT :apartment_id, :status, :notes
+               WHERE NOT EXISTS (SELECT 1 FROM Application WHERE apartment_id = :apartment_id)""",
+            apartment_id=apartment_id, status=status, notes=notes
+        )
